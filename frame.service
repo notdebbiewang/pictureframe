@@ -1,0 +1,18 @@
+[Unit]
+Description=Grandma photo frame (Firebase sync + feh slideshow)
+After=graphical.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=orangepi
+Group=orangepi
+WorkingDirectory=/home/orangepi
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/orangepi/.Xauthority
+ExecStart=/home/orangepi/frame-env/bin/python /home/orangepi/frame.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target
